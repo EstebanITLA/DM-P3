@@ -1,13 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hola Mundo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Hola, mundo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #66748a;
+      --blue: #315df5;
+      --blue-dark: #2448d5;
+      --surface: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, #dce8ff 0, transparent 28%),
+        radial-gradient(circle at 88% 82%, #ffe6d2 0, transparent 25%),
+        #f4f7fb;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 680px);
+      padding: clamp(32px, 7vw, 72px);
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid #e7edf5;
+      border-radius: 28px;
+      box-shadow: 0 24px 70px #263a5a18;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: #edf2ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #56c69a;
+      content: "";
+    }
+
+    h1 {
+      margin: 28px 0 14px;
+      font-size: clamp(42px, 8vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -.06em;
+    }
+
+    h1 span { color: var(--blue); }
+
+    p {
+      max-width: 430px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 8px 18px #315df533;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #9bb0ff; outline-offset: 4px; }
+
+    .note {
+      margin-top: 34px;
+      color: #93a0b3;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      main { border-radius: 22px; }
+    }
+  </style>
 </head>
 <body>
-    <h1>¡Hola Mundo!</h1>
-    <p>Mi primera página web desplegada automáticamente con GitHub Pages.</p>
+  <main>
+    <div class="eyebrow">Mi primera app web</div>
+    <h1>¡Hola, <span>mundo!</span></h1>
+    <p id="mensaje">Esta página está hecha con HTML, CSS y un poquito de JavaScript.</p>
+    <button id="saludar" type="button">Haz clic para saludar</button>
+    <div class="note">Tu primer paso en la web empieza aquí ✨</div>
+  </main>
+
+  <script>
+    const boton = document.querySelector("#saludar");
+    const mensaje = document.querySelector("#mensaje");
+
+    boton.addEventListener("click", () => {
+      mensaje.textContent = "¡Qué bueno verte por aquí! Tu app está funcionando.";
+      boton.textContent = "¡Hola de nuevo!";
+    });
+  </script>
 </body>
 </html>
